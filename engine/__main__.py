@@ -126,6 +126,8 @@ def voices_command(name, takes):
     (folder / "exports").mkdir(exist_ok=True)
     out = folder / "exports" / f"{name}-voices-{hashlib.sha256(text.encode()).hexdigest()[:8]}.m4a"
     media.reel([ranked[l["id"]][0]["path"] for l in script["lines"]], cfg, out)
+    total, advice = specs.length(script, {l["id"]: voice.duration(ranked[l["id"]][0]["path"]) for l in script["lines"]}, cfg["length"])
+    print(f"Expected length: {total}s, {advice}")
     print(made and {k: v for k, v in made.items() if k != "items"}, out, sep="\n")
 
 

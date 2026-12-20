@@ -94,6 +94,18 @@ def _check_time(expr, known, where):
         raise SpecError(f"{where}: unknown line in '{expr}'")
 
 
+def length(script, durations, target):
+    """Expected video length: speech plus each line's hold, the silent acting time after it."""
+    total = target["lead_s"] + sum(durations[l["id"]] + l.get("hold", 0.5) for l in script["lines"])
+    if total > target["max_s"]:
+        advice = f"too long by {total - target['max_s']:.1f}s: shorten it, or split it into {-int(-total // target['max_s'])} parts"
+    elif total < target["min_s"]:
+        advice = f"too short by {target['min_s'] - total:.1f}s: add a beat or longer holds"
+    else:
+        advice = "within target"
+    return round(total, 1), advice
+
+
 def resolve(spec, durations):
     """durations: line id -> seconds. Returns a copy of the spec with numeric times."""
     out = json.loads(json.dumps(spec))

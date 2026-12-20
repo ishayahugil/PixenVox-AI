@@ -9,6 +9,9 @@ Talk to the user in Hebrew. Code, docs, specs and video content are in English.
 ## Architecture
 - Python owns state, scene building, rendering, retries, validation and media processing.
 - Claude owns only ideas, scripts, shot choices and creative review.
+- Automate everything that can be a rule. Claude writes a short script with tags; the engine turns it into
+  voices, timing, cameras, acting, captions, sound, render and QA. If the same manual step happens twice,
+  move it into the engine.
 - Videos are described by validated JSON specs. Never write one-off Blender scripts per video.
 - `projects/<id>/` holds each video; its manifest is the source of truth, never chat history.
 - Blender runs headless (`blender --background --factory-startup --python ...`). No Blender MCP in production.
@@ -31,4 +34,4 @@ outside this repo, deleting or overwriting important files, uploading assets, pu
 permissions or security settings. Never publish automatically. Clone only authorized voices.
 
 ## Video defaults (configurable)
-30-45 s, 1080x1920, 30 fps, English narration and dialogue, EEVEE with ray tracing.
+40-50 s per part, 1080x1920, 30 fps, English narration and dialogue, EEVEE with ray tracing.

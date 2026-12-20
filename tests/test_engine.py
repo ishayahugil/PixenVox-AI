@@ -42,6 +42,12 @@ class SpecTests(unittest.TestCase):
         self.assertAlmostEqual(b["lines"][1]["at"] - a["lines"][1]["at"], 1)
         self.assertEqual(b["frames"] - a["frames"], 30)
 
+    def test_length_check(self):
+        script, target = {"lines": [{"id": "a", "hold": 2}, {"id": "b"}]}, {"min_s": 40, "max_s": 50, "lead_s": 0}
+        self.assertIn("too short", spec.length(script, {"a": 10, "b": 10}, target)[1])
+        self.assertEqual(spec.length(script, {"a": 30, "b": 12}, target), (44.5, "within target"))
+        self.assertIn("3 parts", spec.length(script, {"a": 100, "b": 12}, target)[1])
+
     def test_every_action_uses_known_channels(self):
         known = set((ROOT / "packs/blocks/rig.py").read_text(encoding="utf-8").replace("'", '"').split('"'))
         known |= set((ROOT / "packs/blocks/sets.py").read_text(encoding="utf-8").split('"'))

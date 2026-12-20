@@ -16,6 +16,12 @@ language = "English"
 loudness_lufs = -14
 true_peak_db = -1.5
 
+[length]
+# Target for a finished video, in seconds. A longer story is split into parts.
+min_s = 40
+max_s = 50
+lead_s = 0.15
+
 [captions]
 # Burned into the video and also saved as .srt. Sizes are for a 1080x1920 frame.
 font = "Arial Black"

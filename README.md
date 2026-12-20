@@ -9,7 +9,7 @@ Blender renders the picture and FFmpeg adds sound and captions. The pipeline its
 | Stage | Goal | Status |
 |---|---|---|
 | 1 | One excellent 5-8 second shot | **Done**, 2026-12-20 |
-| 2 | First complete video, 30-45 seconds | **In progress**: story approved, casting voices |
+| 2 | First complete video, 40-50 seconds | **In progress**: story approved, casting voices |
 | 3 | A second video with the same characters, without changing the engine | Waiting |
 | 4 | More sets, actions and automation | Waiting |
 

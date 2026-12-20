@@ -47,6 +47,20 @@ expected to be removed in 6.0.
 8. Add a skill only after its workflow has worked by hand. Avoid the names `/review` and `/status`.
 9. Deferred: Unreal, ComfyUI, AI video enhancement, dashboard, analytics, batch production.
 
+## Length and parts
+- Each part is 40-50 seconds. `voices` measures the real audio and says if a script is too long or too short.
+- Every part must work alone: a hook in the first 2 seconds, one small problem, and a payoff.
+- A longer story becomes Part 2, 3 and so on. Each part ends with a new question, not in the middle of a scene.
+- Do not stretch one idea over parts. Plan at most 3 parts, and write the next one after the previous is done.
+- Parts share characters, sets and voices. `series` and `part` in `script.json` link them.
+
+## Who does what
+| Claude (decisions) | Engine (automatic) | User (approval) |
+|---|---|---|
+| Idea, script, mood and framing tags | Voices and take selection, length check | Script |
+| New character, set or action when needed | Cameras, acting, cuts, mouths, captions, sound | Voices and preview |
+| Review of one contact sheet | Render, resume, mix, QA, export | Final and publishing |
+
 ## Voice
 First choice: `Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign`, Apache 2.0, 4.2 GB plus Python libraries.
 - Installed and verified. Measured: 4.4 GB peak GPU memory, 4 s load, 13-17 s for a 4-5 s line, without
@@ -81,15 +95,17 @@ Known limits:
 
 ### 2. First complete video (next)
 Order of work:
-1. Story with Moss and Pixel, 30-45 seconds. **The user approves the script.**
+1. Story with Moss and Pixel, 40-50 seconds. **The user approves the script.**
 2. Voices for every line, then real timing.
-3. Support several shots in one video. Today the engine handles one shot per project.
+3. Build the director: the engine picks cameras, acting and cuts from tags in the script, for example
+   `"mood": "smug"` and `"frame": "close"`. It supports several shots per video, and any automatic choice
+   can be overridden in the script.
 4. New actions, and a second set if the story needs one.
 5. Preview of the whole video. **The user approves it.**
 6. Final render, technical QA, then stop before Stage 3.
 
 Scope:
-- 30-45 seconds, several shots, more sound effects, licensed or original music, audio mix
+- 40-50 seconds, several shots, more sound effects, licensed or original music, audio mix
   (captions and generated sound effects already work)
 - Grow to about 15 polished actions: idle, walk, run, talk, point, surprise, laugh, fall and similar
 - Per-shot status, caching and reruns that leave other shots untouched
