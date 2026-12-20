@@ -1,8 +1,8 @@
 # Plan
 
 Updated 2026-12-20. The project moved from AI-generated images and video to 3D animation in Blender.
-**Stage 1 was completed and approved by the user on 2026-12-20. Stage 2 started the same day:
-the story is waiting for the user's approval.**
+**Stage 1 was completed and approved by the user on 2026-12-20. Stage 2 is in progress:
+the story `projects/good-night/script.json` is approved, and the voices are waiting for the user's approval.**
 
 ## Environment (observed 2026-12-20)
 | Item | State |

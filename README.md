@@ -9,7 +9,7 @@ Blender renders the picture and FFmpeg adds sound and captions. The pipeline its
 | Stage | Goal | Status |
 |---|---|---|
 | 1 | One excellent 5-8 second shot | **Done**, 2026-12-20 |
-| 2 | First complete video, 30-45 seconds | **In progress**: choosing the story |
+| 2 | First complete video, 30-45 seconds | **In progress**: story approved, casting voices |
 | 3 | A second video with the same characters, without changing the engine | Waiting |
 | 4 | More sets, actions and automation | Waiting |
 
@@ -36,6 +36,7 @@ Run these from the project folder. `ancient-engine` is a folder inside `projects
 
 | Command | What it does |
 |---|---|
+| `python -m engine voices good-night` | Makes several takes per line of `script.json`, picks the closest match and joins them for listening |
 | `python -m engine check ancient-engine` | Checks the shot file for mistakes |
 | `python -m engine preview ancient-engine` | Small, fast version with voice, sound and captions |
 | `python -m engine approve ancient-engine` | Approves the latest preview, after you have watched it |

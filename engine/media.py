@@ -37,6 +37,16 @@ def mix(shot, pack, voices, cfg, out):
     run(args + ["-filter_complex", base + f",{second},aresample=48000:async=1:first_pts=0,apad,atrim=0:{d}[o]", "-map", "[o]", "-c:a", "pcm_s16le", out])
 
 
+def reel(paths, cfg, out, gap=0.6):
+    """Join voice takes with short pauses, for a listening review."""
+    args = [cfg["paths"]["ffmpeg"], "-y"]
+    for p in paths:
+        args += ["-i", p]
+    graph = ";".join(f"[{i}:a]aresample=48000,dynaudnorm=f=250:g=5:p=0.7:m=4,apad=pad_dur={gap}[a{i}]" for i in range(len(paths)))
+    run(args + ["-filter_complex", graph + ";" + "".join(f"[a{i}]" for i in range(len(paths))) + f"concat=n={len(paths)}:v=0:a=1[o]",
+                "-map", "[o]", "-c:a", "aac", "-b:a", "192k", out])
+
+
 def encode(frames_dir, audio, shot, prof, cfg, out):
     run([cfg["paths"]["ffmpeg"], "-y", "-framerate", shot["fps"], "-i", frames_dir / "%04d.png", "-i", audio,
          "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,ass=captions.ass", "-c:v", "libx264", "-preset", "slow", "-crf", prof["crf"],

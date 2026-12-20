@@ -2,7 +2,15 @@
   "id": "blocks",
   "version": "0.1.0",
   "license": "Original work made for this project",
-  "sets": ["cave_door"],
+  "sets": {
+    "cave_door": {
+      "voice": {
+        "design": "Ancient giant stone creature, male, with an extremely deep, slow, cavernous bass voice. Grave and heavy.",
+        "pitch_hz": [40, 120],
+        "effect": "asetrate=24000*0.86,aresample=24000,atempo=1.1,bass=g=4,aecho=0.85:0.75:65|130:0.3|0.18"
+      }
+    }
+  },
   "sounds": {
     "cave_air": "anoisesrc=c=brown:r=48000:d=30:seed=3,lowpass=f=420,afade=t=in:d=0.3",
     "rumble": "anoisesrc=c=brown:r=48000:d=4.5:seed=5,lowpass=f=95,lowpass=f=95,volume=3,afade=t=in:d=0.7,afade=t=out:st=2.6:d=1.9",

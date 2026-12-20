@@ -1,4 +1,4 @@
-"""python -m engine {check,preview,approve,final,still} <project>"""
+"""python -m engine {check,voices,preview,approve,final,still} <project>"""
 import argparse
 import hashlib
 import json
@@ -107,13 +107,39 @@ class Project:
         return {"video": str(self.video.relative_to(ROOT)), "fingerprint": self.fingerprint, "qa": found}
 
 
+def voices_command(name, takes):
+    """Cast a whole script: make takes, pick the closest match per line, and join them for listening."""
+    folder = ROOT / "projects" / name
+    path = folder / "script.json"
+    script, cfg = specs.load_json(path), config.load()
+    pack = specs.load_pack(script["pack"])
+    ranked, made = voice.pick(script, pack, cfg, folder / "voice", takes)
+    text = path.read_text(encoding="utf-8")
+    for l in script["lines"]:
+        best = ranked[l["id"]][0]
+        print(f"{l['id']:8} seed {best['seed']}  score {best['score']:.2f}  {best['f0']:3} Hz  {best['sec']:.2f}s")
+        head = f'"id": "{l["id"]}", "character": "{l["character"]}", "seed": '
+        if head + str(l["seed"]) not in text:
+            raise SystemExit(f"{path}: keep id, character and seed together in that order for {l['id']}")
+        text = text.replace(head + str(l["seed"]), head + str(best["seed"]))
+    path.write_text(text, encoding="utf-8")
+    (folder / "exports").mkdir(exist_ok=True)
+    out = folder / "exports" / f"{name}-voices-{hashlib.sha256(text.encode()).hexdigest()[:8]}.m4a"
+    media.reel([ranked[l["id"]][0]["path"] for l in script["lines"]], cfg, out)
+    print(made and {k: v for k, v in made.items() if k != "items"}, out, sep="\n")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="python -m engine")
-    ap.add_argument("command", choices=["check", "preview", "approve", "final", "still"])
+    ap.add_argument("command", choices=["check", "voices", "preview", "approve", "final", "still"])
     ap.add_argument("project")
     ap.add_argument("--at", type=float, nargs="*", default=[0.5], help="still: times in seconds")
     ap.add_argument("--profile", default="preview", help="still: render profile")
+    ap.add_argument("--takes", type=int, default=6, help="voices: takes per line")
     a = ap.parse_args(argv)
+    if a.command == "voices":
+        voices_command(a.project, a.takes)
+        return 0
     p = Project(a.project)
     if a.command == "check":
         print("Spec is valid.")
