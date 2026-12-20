@@ -1,0 +1,11 @@
+{
+  "id": "pixel", "version": 1, "name": "Pixel", "source": "Original design", "license": "Project-owned",
+  "voice": {
+    "design": "Young adult woman with a clear, crisp, dry voice. Clever, unimpressed technician. American accent.",
+    "pitch_hz": [140, 320]
+  },
+  "size": {"leg": 0.46, "torso": [0.66, 0.42, 0.62], "head": [0.74, 0.68, 0.68], "arm": 0.18},
+  "colors": {"skin": "#E2AB82", "hair": "#6A35C9", "shirt": "#F0E6D2", "trim": "#0F5F7E", "pants": "#1593B8",
+             "shoes": "#2B2F3A", "gloves": "#E2AB82", "accent": "#FFC21A", "brow": "#4A2299"},
+  "brow": [0.19, 0.045], "outfit": "technician", "holds": "scanner"
+}

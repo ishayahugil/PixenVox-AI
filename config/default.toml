@@ -1,0 +1,40 @@
+# Defaults. Override any value in config/local.toml (not tracked by Git).
+[paths]
+blender = 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe'
+ffmpeg = "ffmpeg"
+ffprobe = "ffprobe"
+
+[tts]
+adapter = "qwen3"
+python = 'C:\AI\qwen3-tts\Scripts\python.exe'
+hf_home = 'C:\AI\hf'
+model = "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign"
+revision = "5ecdb67327fd37bb2e042aab12ff7391903235d3"
+language = "English"
+
+[mix]
+loudness_lufs = -14
+true_peak_db = -1.5
+
+[captions]
+# Burned into the video and also saved as .srt. Sizes are for a 1080x1920 frame.
+font = "Arial Black"
+size = 122
+outline = 12
+height = 0.76 # 0 is the top, 1 is the bottom; stays above the app buttons
+max_words = 4
+max_chars = 18
+
+[profiles.preview]
+width = 540
+height = 960
+samples = 16
+motion_blur = true
+crf = 21
+
+[profiles.final]
+width = 1080
+height = 1920
+samples = 64
+motion_blur = true
+crf = 16

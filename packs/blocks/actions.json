@@ -1,0 +1,65 @@
+{
+  "hero_stance": [
+    {"dur": 0.01, "set": {"chest.lean": -5, "head.nod": -4, "head.turn": 8, "head.tilt": -3, "lid": 0.28, "brow.lift": 0.25,
+      "mouth.rest": "smirk", "armR.out": 40, "armR.fwd": -12, "armR.bend": 88, "armR.twist": 62,
+      "armL.fwd": 22, "armL.bend": 62, "armL.out": 6, "hips.sway": 3}}
+  ],
+  "dismissive_wave": [
+    {"dur": 0.22, "ease": "in", "set": {"armR.out": 28, "armR.fwd": 25, "armR.bend": 125, "armR.twist": 15, "chest.turn": -7, "head.nod": 3}},
+    {"t": 0.22, "dur": 0.3, "ease": "back", "set": {"armR.out": 30, "armR.fwd": 46, "armR.bend": 92, "armR.twist": -22,
+      "chest.turn": 4, "chest.lean": -9, "head.nod": -8, "head.tilt": -7, "brow.lift": 0.9, "lid": 0.4}}
+  ],
+  "thumb_over_shoulder": [
+    {"dur": 0.38, "ease": "back", "set": {"armR.out": 48, "armR.fwd": 28, "armR.bend": 132, "armR.twist": -12, "chest.turn": -10,
+      "chest.lean": -6, "head.turn": 14, "head.tilt": 6, "head.nod": -3, "eyes.x": 0.35, "hips.sway": -3}},
+    {"t": 0.62, "dur": 0.14, "ease": "out", "set": {"armR.bend": 118}},
+    {"t": 0.76, "dur": 0.2, "ease": "back", "set": {"armR.bend": 135}}
+  ],
+  "smug_finish": [
+    {"dur": 0.4, "ease": "back", "set": {"armR.out": 42, "armR.fwd": -12, "armR.bend": 90, "armR.twist": 62, "chest.turn": 0,
+      "chest.lean": -10, "head.turn": 2, "head.nod": -9, "head.tilt": -4, "eyes.x": 0, "lid": 0.55, "brow.lift": 0.6, "hips.sway": 2}}
+  ],
+  "smile_drops": [
+    {"dur": 0.16, "ease": "out", "set": {"lid": 0.0, "mouth.rest": "flat", "brow.lift": 0.35, "head.nod": 2, "chest.lean": -3, "eye.wide": 0.12}},
+    {"t": 0.28, "dur": 0.1, "ease": "out", "set": {"eyes.x": -0.9, "eyes.z": 0.35}}
+  ],
+  "terror": [
+    {"dur": 0.1, "ease": "in", "set": {"body.drop": 0.05, "head.nod": 8, "eyes.x": 0, "eyes.z": 0}},
+    {"t": 0.1, "dur": 0.26, "ease": "back", "set": {"body.drop": -0.07, "head.nod": -5, "head.turn": 0, "head.tilt": 0, "chest.lean": -8,
+      "eye.wide": 1, "pupil": 0.5, "brow.lift": -0.15, "brow.worry": 24, "mouth.rest": "grimace", "shoulders": 0.07, "tremble": 1,
+      "armR.out": 26, "armR.fwd": 48, "armR.bend": 108, "armR.twist": 30, "armL.fwd": 42, "armL.bend": 85, "chest.turn": 0}}
+  ],
+  "scan": [
+    {"dur": 0.01, "set": {"armL.fwd": 26, "armL.bend": 82, "armL.twist": 30, "armR.fwd": 26, "armR.bend": 82, "armR.twist": 30, "armL.out": 4,
+      "armR.out": 4, "head.nod": 15, "head.turn": -4, "lid": 0.3, "eyes.z": -0.7, "mouth.rest": "flat", "chest.lean": 3, "brow.lift": -0.1}}
+  ],
+  "side_eye": [
+    {"dur": 0.1, "ease": "out", "set": {"eyes.x": -0.95, "eyes.z": 0.15}},
+    {"t": 0.08, "dur": 0.35, "set": {"head.turn": -16, "head.nod": 8, "head.tilt": 4, "brow.liftL": 0.8, "lid": 0.36}}
+  ],
+  "back_to_scanner": [
+    {"dur": 0.1, "ease": "out", "set": {"eyes.x": 0, "eyes.z": -0.8}},
+    {"t": 0.05, "dur": 0.35, "set": {"head.turn": -2, "head.nod": 17, "head.tilt": 0, "brow.liftL": 0}},
+    {"t": 0.5, "dur": 0.2, "ease": "out", "set": {"lid": 0.05, "brow.lift": 0.4}}
+  ],
+  "deadpan_up": [
+    {"dur": 0.14, "ease": "out", "set": {"eyes.z": 0.05, "eyes.x": 0}},
+    {"t": 0.08, "dur": 0.4, "set": {"head.nod": 0, "head.turn": 0, "lid": 0.3, "brow.lift": 0.0, "chest.lean": 0}}
+  ],
+  "eyes_slide_to_friend": [
+    {"dur": 0.18, "set": {"eyes.x": -0.95, "lid": 0.2, "brow.liftL": 0.7}}
+  ],
+  "door_wakes": [
+    {"dur": 0.5, "set": {"glow": 0.5, "open": 0.12}},
+    {"t": 0.55, "dur": 0.75, "ease": "smooth", "set": {"open": 1, "glow": 1}},
+    {"t": 0.15, "dur": 1.2, "set": {"runes": 1}}
+  ],
+  "door_looks_down": [
+    {"dur": 0.3, "ease": "back", "set": {"look.z": -0.75, "look.x": -0.1}},
+    {"t": 0.1, "dur": 0.35, "set": {"slit": 0.55, "open": 0.82}}
+  ],
+  "door_exhales": [
+    {"dur": 0.35, "ease": "smooth", "set": {"wind": 1}},
+    {"t": 0.6, "dur": 0.9, "ease": "smooth", "set": {"wind": 0}}
+  ]
+}

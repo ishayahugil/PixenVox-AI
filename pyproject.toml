@@ -1,0 +1,6 @@
+[project]
+name = "pixenvox"
+version = "0.1.0"
+description = "Local-first studio for short 3D animated stories rendered in Blender"
+requires-python = ">=3.11"
+dependencies = []

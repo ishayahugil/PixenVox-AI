@@ -1,0 +1,12 @@
+{
+  "id": "blocks",
+  "version": "0.1.0",
+  "license": "Original work made for this project",
+  "sets": ["cave_door"],
+  "sounds": {
+    "cave_air": "anoisesrc=c=brown:r=48000:d=30:seed=3,lowpass=f=420,afade=t=in:d=0.3",
+    "rumble": "anoisesrc=c=brown:r=48000:d=4.5:seed=5,lowpass=f=95,lowpass=f=95,volume=3,afade=t=in:d=0.7,afade=t=out:st=2.6:d=1.9",
+    "breath": "anoisesrc=c=pink:r=48000:d=1.9:seed=9,highpass=f=110,lowpass=f=520,volume='3*pow(sin(PI*t/1.9),2)*(0.82+0.18*sin(2*PI*21*t))':eval=frame",
+    "heartbeat": "aevalsrc='0.9*sin(2*PI*52*t)*(exp(-16*mod(t,0.62))+0.6*gte(mod(t,0.62),0.17)*exp(-18*(mod(t,0.62)-0.17)))':s=48000:d=1.5,afade=t=in:d=0.01,afade=t=out:st=1.1:d=0.4"
+  }
+}

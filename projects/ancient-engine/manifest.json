@@ -1,0 +1,76 @@
+{
+  "id": "ancient-engine",
+  "steps": {
+    "voice": {
+      "status": "done",
+      "seconds": 0.0,
+      "takes": [
+        "moss_1-c8bb2a5c60.wav",
+        "pixel_1-ae2dd93f1c.wav"
+      ],
+      "report": null,
+      "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign"
+    },
+    "render_preview": {
+      "status": "done",
+      "seconds": 0.0,
+      "rendered": 0,
+      "frames": 239
+    },
+    "preview": {
+      "status": "done",
+      "seconds": 1.7,
+      "video": "projects\\ancient-engine\\exports\\ancient-engine-preview-1113b7a89077.mp4",
+      "fingerprint": "1113b7a89077",
+      "qa": {
+        "checks": {
+          "resolution": true,
+          "fps": true,
+          "frame_count": true,
+          "audio_stream": true,
+          "audio_matches_video": true,
+          "no_black": true,
+          "no_freeze": true,
+          "loudness": true,
+          "true_peak": true
+        },
+        "lufs": -14.5,
+        "peak_dbfs": -1.5,
+        "duration": 7.966666666666667,
+        "codec": "h264"
+      }
+    },
+    "render_final": {
+      "status": "done",
+      "seconds": 373.1,
+      "blender": "5.3.1",
+      "build_s": 1.1,
+      "rendered": 239,
+      "s_per_frame": 1.55
+    },
+    "final": {
+      "status": "done",
+      "seconds": 5.0,
+      "video": "projects\\ancient-engine\\exports\\ancient-engine-final-1113b7a89077.mp4",
+      "fingerprint": "1113b7a89077",
+      "qa": {
+        "checks": {
+          "resolution": true,
+          "fps": true,
+          "frame_count": true,
+          "audio_stream": true,
+          "audio_matches_video": true,
+          "no_black": true,
+          "no_freeze": true,
+          "loudness": true,
+          "true_peak": true
+        },
+        "lufs": -14.5,
+        "peak_dbfs": -1.5,
+        "duration": 7.966666666666667,
+        "codec": "h264"
+      }
+    }
+  },
+  "approved": "1113b7a89077"
+}

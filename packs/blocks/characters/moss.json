@@ -1,0 +1,11 @@
+{
+  "id": "moss", "version": 1, "name": "Moss", "source": "Original design", "license": "Project-owned",
+  "voice": {
+    "design": "Adult man in his forties with a very deep, resonant, gravelly baritone. Grand, theatrical adventurer. American accent.",
+    "pitch_hz": [60, 170]
+  },
+  "size": {"leg": 0.68, "torso": [0.98, 0.54, 0.84], "head": [0.80, 0.74, 0.74], "arm": 0.25},
+  "colors": {"skin": "#C98A5E", "hair": "#2E1B12", "shirt": "#55612B", "trim": "#39431B", "pants": "#4A3524",
+             "shoes": "#21160F", "gloves": "#5B3A22", "accent": "#E8641B", "brow": "#24140D"},
+  "brow": [0.23, 0.085], "outfit": "explorer", "holds": "lantern"
+}
